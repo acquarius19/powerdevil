@@ -191,6 +191,7 @@ void DDCutilDisplay::scheduleRetryInit()
 
 void DDCutilDisplay::setBrightness(int value)
 {
+    Q_UNUSED(value)
 #ifdef WITH_DDCUTIL
     if (m_supportsBrightness) {
         m_brightness = value;
@@ -239,6 +240,8 @@ void DDCutilDisplay::ddcBrightnessChangeFinished(bool success)
 
 void BrightnessWorker::ddcSetBrightness(int value, DDCutilDisplay *display)
 {
+    Q_UNUSED(value)
+    Q_UNUSED(display)
 #ifdef WITH_DDCUTIL
     qCDebug(POWERDEVIL) << "[DDCutilDisplay]:" << display->m_label << "setting brightness to" << value << "with temporary display handle";
 

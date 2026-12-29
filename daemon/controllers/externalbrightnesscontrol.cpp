@@ -4,6 +4,8 @@
     SPDX-License-Identifier: LGPL-2.0-or-later
 */
 #include "externalbrightnesscontrol.h"
+
+#if HAVE_WAYLAND
 #include "displaybrightness.h"
 
 static constexpr uint32_t s_version = 3;
@@ -64,5 +66,34 @@ void ExternalBrightnessControl::kde_external_brightness_device_v1_requested_brig
 {
     m_display->setBrightness(value);
 }
+
+
+#else
+
+ExternalBrightnessController::ExternalBrightnessController()
+    : QObject()
+{
+}
+
+void ExternalBrightnessController::setDisplays(const QList<DisplayBrightness *> &displays)
+{
+    Q_UNUSED(displays)
+}
+
+ExternalBrightnessControl::ExternalBrightnessControl(ExternalBrightnessController *controller, DisplayBrightness *display)
+    : QObject(controller)
+    , m_display(display)
+{
+}
+
+void ExternalBrightnessControl::setBrightness(double)
+{
+}
+
+void ExternalBrightnessControl::destroy()
+{
+}
+
+#endif
 
 #include "moc_externalbrightnesscontrol.cpp"

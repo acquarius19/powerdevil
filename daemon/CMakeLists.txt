@@ -78,9 +78,11 @@ qt_add_dbus_adaptor(powerdevilcore_SRCS dbus/org.kde.ScreenBrightness.Display.xm
 add_library(powerdevilcore SHARED ${powerdevilcore_SRCS})
 set_target_properties(powerdevilcore PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 2)
 
-qt6_generate_wayland_protocol_client_sources(powerdevilcore
+if(HAVE_WAYLAND)
+    qt6_generate_wayland_protocol_client_sources(powerdevilcore
     FILES ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-external-brightness-v1.xml
 )
+endif()
 
 generate_export_header(powerdevilcore)
 
@@ -105,8 +107,11 @@ target_link_libraries(powerdevilcore
     KF6::KirigamiPlatform
     powerdevil_log_static
     ${UDEV_LIBS}
-    Qt::WaylandClient
+
 )
+if(HAVE_WAYLAND)
+    target_link_libraries(powerdevilcore PRIVATE Qt::WaylandClient)
+endif()
 
 if(DDCUTIL_FOUND)
     target_link_libraries(powerdevilcore ${LIBDDCUTIL_LIBRARY})

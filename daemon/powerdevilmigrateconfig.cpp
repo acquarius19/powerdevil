@@ -65,7 +65,7 @@ void migrateActivitiesConfig(KSharedConfig::Ptr profilesConfig)
     }
 
     migrationGroup.writeEntry("MigratedActivitiesToPlasma6", "powerdevilrc");
-    profilesConfig->sync();
+    profilesConfig->syncNow();
 }
 
 void ensureLockScreenIdleTimeoutInKScreenLockerKCM(int seconds)
@@ -76,7 +76,7 @@ void ensureLockScreenIdleTimeoutInKScreenLockerKCM(int seconds)
         group.deleteEntry("Autolock"); // reset to default true value
         group.writeEntry("Timeout", std::max(1, std::min(group.readEntry("Timeout", 5), seconds / 60)));
     }
-    lockerConfig->sync();
+    lockerConfig->syncNow();
 }
 
 void migrateProfilesConfig(KSharedConfig::Ptr profilesConfig, bool isMobile, bool isVM, bool canSuspend)
@@ -236,7 +236,7 @@ void migrateProfilesConfig(KSharedConfig::Ptr profilesConfig, bool isMobile, boo
     }
 
     migrationGroup.writeEntry("MigratedProfilesToPlasma6", "powerdevilrc");
-    profilesConfig->sync();
+    profilesConfig->syncNow();
 }
 
 void migrateConfig(bool isMobile, bool isVM, bool canSuspend)

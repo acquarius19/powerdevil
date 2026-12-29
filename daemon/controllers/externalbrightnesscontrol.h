@@ -6,12 +6,15 @@
 #pragma once
 
 #include <QObject>
+#if HAVE_WAYLAND
 #include <QWaylandClientExtension>
 #include <qwayland-kde-external-brightness-v1.h>
+#endif
 
 class DisplayBrightness;
 class ExternalBrightnessController;
 
+#if HAVE_WAYLAND
 class ExternalBrightnessControl : public QObject, private QtWayland::kde_external_brightness_device_v1
 {
     Q_OBJECT
@@ -36,3 +39,33 @@ public:
 private:
     std::unordered_map<DisplayBrightness *, std::unique_ptr<ExternalBrightnessControl>> m_waylandObjects;
 };
+
+#else
+class ExternalBrightnessControl : public QObject
+{
+    Q_OBJECT
+public:
+    explicit ExternalBrightnessControl(ExternalBrightnessController *controller, DisplayBrightness *display);
+    ~ExternalBrightnessControl() override = default;
+
+    void setBrightness(double brightness);
+    void destroy();
+
+private:
+    DisplayBrightness *const m_display = nullptr;
+};
+
+class ExternalBrightnessController : public QObject
+{
+    Q_OBJECT
+public:
+    explicit ExternalBrightnessController();
+    ~ExternalBrightnessController() override = default;
+
+    void setDisplays(const QList<DisplayBrightness *> &displays);
+    bool isActive() const { return false; }
+
+Q_SIGNALS:
+    void activeChanged();
+};
+#endif

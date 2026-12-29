@@ -75,9 +75,20 @@ if(DDCUtil_FOUND)
     )
 endif()
 
-find_package(Qt6WaylandClient COMPONENTS Private)
-find_package(PlasmaWaylandProtocols 1.22 REQUIRED)
-find_package(Wayland REQUIRED COMPONENTS Client)
+option(WITH_WAYLAND "Enable Wayland client support" ON)
+
+if(WITH_WAYLAND)
+    find_package(Qt6WaylandClient REQUIRED COMPONENTS Private)
+    find_package(PlasmaWaylandProtocols 1.22 REQUIRED)
+    find_package(Wayland REQUIRED COMPONENTS Client)
+    set(HAVE_WAYLAND TRUE)
+else()
+    find_package(Qt6WaylandClient QUIET COMPONENTS Private)
+    find_package(PlasmaWaylandProtocols 1.22 QUIET)
+    find_package(Wayland QUIET COMPONENTS Client)
+    set(HAVE_WAYLAND FALSE)
+endif()
+add_compile_definitions(HAVE_WAYLAND=$<BOOL:${HAVE_WAYLAND}>)
 
 include_directories (
     ${CMAKE_CURRENT_BINARY_DIR}
